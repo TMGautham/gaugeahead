@@ -1,0 +1,127 @@
+.input-card {
+  --form-accent: var(--color-primary-mid);
+  --form-accent-soft: var(--color-accent-soft);
+  padding: 22px 23px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.card-heading h2 {
+  margin: 4px 0 0;
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xl);
+  font-weight: 650;
+  letter-spacing: -0.15px;
+}
+
+.step-badge {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--radius-md);
+  color: var(--form-accent);
+  background: var(--form-accent-soft);
+  font-size: var(--font-size-sm);
+  font-weight: 750;
+}
+
+.form-section {
+  padding: 17px 0 18px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.form-section.last {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.form-section h3 {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-step);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.field-grid {
+  display: grid;
+  gap: 12px 13px;
+}
+
+.field-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field-grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.advanced-details {
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.advanced-details summary {
+  color: var(--color-primary-soft-text);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.advanced-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.advanced-details summary::after {
+  content: '+';
+  float: right;
+  color: var(--color-primary-soft-accent);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 10px;
+}
+
+.advanced-details[open] summary::after {
+  content: '−';
+}
+
+.advanced-details .field-grid {
+  margin-top: 14px;
+}
+
+@media (max-width: 1050px) {
+  .input-card {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .field-grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .input-card {
+    padding: 16px 13px 13px;
+  }
+
+  .field-grid.two,
+  .field-grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 8px;
+  }
+}

@@ -1,0 +1,25 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0 0 54px 7px;
+  color: var(--color-brand);
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -1.2px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  color: var(--color-surface);
+  background: var(--color-primary);
+}
+
+.brand-period {
+  color: var(--color-accent);
+}

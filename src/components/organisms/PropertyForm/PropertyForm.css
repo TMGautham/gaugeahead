@@ -1,0 +1,38 @@
+.property-form {
+  --form-accent: var(--color-step-property);
+  --form-accent-soft: var(--color-step-property-soft);
+}
+
+.emi-entry {
+  display: grid;
+  align-content: start;
+  grid-column: 1 / -1;
+  gap: 7px;
+}
+
+.calculate-emi {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  border: 0;
+  color: var(--color-success-button);
+  background: transparent;
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.calculate-emi:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.emi-error {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}

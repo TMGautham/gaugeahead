@@ -1,0 +1,12 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-page);
+}
+
+.main-content {
+  min-width: 0;
+  flex: 1;
+  background: var(--color-page);
+}

@@ -1,0 +1,120 @@
+.page-wrap {
+  width: min(var(--content-max-width), calc(100% - 88px));
+  margin: 0 auto;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-7);
+  padding: var(--space-10) 0 26px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 11px;
+  color: var(--color-primary-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 750;
+  letter-spacing: 1.45px;
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-family: var(--font-family-base);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 650;
+  letter-spacing: -1.15px;
+  line-height: 1.18;
+}
+
+.page-subtitle {
+  margin: 9px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+
+.calculator-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.page-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 23px 0 25px;
+  color: var(--color-text-soft);
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 1050px) {
+  .page-wrap {
+    width: calc(100% - 56px);
+  }
+
+  .calculator-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(310px, 0.88fr);
+    gap: 13px;
+  }
+}
+
+@media (max-width: 780px) {
+  .page-wrap {
+    width: calc(100% - 40px);
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-top: 30px;
+  }
+
+  .calculator-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-layout > .results-card {
+    order: -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .page-wrap {
+    width: calc(100% - 24px);
+  }
+
+  .page-heading {
+    padding: 24px 0 18px;
+  }
+
+  .page-heading h1 {
+    font-size: 25px;
+  }
+
+  .page-subtitle {
+    max-width: 330px;
+    line-height: 1.55;
+  }
+
+  .page-footer {
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 17px;
+  }
+}

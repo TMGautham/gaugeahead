@@ -1,0 +1,162 @@
+:root {
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  background: var(--color-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --font-family-base: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --font-size-2xs: 8px;
+  --font-size-xs: 9px;
+  --font-size-sm: 10px;
+  --font-size-md: 11px;
+  --font-size-lg: 13px;
+  --font-size-xl: 14px;
+  --font-size-2xl: 17px;
+  --font-size-3xl: 24px;
+
+  --color-text: #263d32;
+  --color-text-strong: #19382f;
+  --color-text-primary: #1c5142;
+  --color-text-muted: #7c8982;
+  --color-text-soft: #9aa39d;
+  --color-text-faint: #a0aaa4;
+  --color-brand: #173c34;
+  --color-sidebar: #64716e;
+  --color-sidebar-muted: #66736e;
+  --color-sidebar-label: #9aa5a0;
+  --color-sidebar-foot: #8d9a91;
+  --color-nav-hover: #1c5144;
+  --color-nav-active: #1b5445;
+  --color-primary-forest: #436252;
+  --color-primary-hover: #397254;
+  --color-primary-soft-text: #5e7566;
+  --color-primary-soft-accent: #78907e;
+  --color-primary-mid: #46735a;
+  --color-primary-strong: #274c3c;
+  --color-primary-positive: #315c45;
+  --color-primary-positive-soft: #405d49;
+  --color-primary-low: #4a795e;
+  --color-progress-start: #5c9671;
+  --color-progress-end: #8cb080;
+  --color-progress-track: #edf1ec;
+  --color-text-field: #354940;
+  --color-text-label: #748078;
+  --color-text-subtle: #869188;
+  --color-text-tooltip-trigger: #718b78;
+  --color-text-nav: #495a52;
+  --color-text-breadcrumb: #8b9690;
+  --color-text-breadcrumb-active: #46564f;
+  --color-text-step: #57675e;
+  --color-text-positive: #3e6650;
+  --color-text-link: #5c6e63;
+  --color-text-result: #475b50;
+  --color-text-result-muted: #7c8981;
+  --color-text-result-detail: #87938b;
+  --color-text-summary: #345344;
+  --color-text-error: #93644f;
+  --color-text-input-affix: #9aa49c;
+  --color-text-tooltip-label: #79867e;
+  --color-border-sidebar: #e8ece8;
+  --color-border-topbar: #e8ece7;
+  --color-border-menu: #e4e9e3;
+  --color-border-divider: #c0c8c1;
+  --color-focus-border: #80a78a;
+  --color-border-tooltip: rgba(255, 255, 255, 0.14);
+  --color-border-result: #f0f2ef;
+  --color-border-footnote: #eff1ed;
+  --color-border-rate: #e9eee8;
+  --color-border-stat: #edf0eb;
+  --color-step-property: #806442;
+  --color-step-property-soft: #f5efe5;
+  --color-success: #70a579;
+  --color-success-button: #397254;
+  --color-danger-text: #9a5d48;
+  --color-focus-outline: #6f9c79;
+  --color-selection-text: #194032;
+  --color-selection-bg: #dcebdd;
+  --color-primary: #1d5b4b;
+  --color-primary-dark: #214f39;
+  --color-primary-muted: #62816e;
+  --color-primary-soft: #eaf3ec;
+  --color-primary-pale: #edf5ec;
+  --color-primary-tint: #f3f7f3;
+  --color-secondary: #526977;
+  --color-accent: #83aa7b;
+  --color-accent-soft: #eaf3e9;
+  --color-warm: #806442;
+  --color-warm-soft: #f5efe5;
+  --color-danger: #9a5d48;
+  --color-danger-soft: #fff9f5;
+  --color-tooltip: #29473a;
+  --color-tooltip-text: #f7faf6;
+  --color-page: #f6f8f5;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fbfcfa;
+  --color-surface-muted: #f8faf7;
+  --color-border: #e6ebe5;
+  --color-border-subtle: #eef0ec;
+  --color-border-control: #e2e8e1;
+  --color-overlay: rgba(15, 31, 23, 0.36);
+  --color-header-surface: rgba(255, 255, 255, 0.78);
+
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+  --space-9: 32px;
+  --space-10: 42px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 11px;
+  --radius-pill: 999px;
+  --sidebar-width: 248px;
+  --content-max-width: 1120px;
+
+  --shadow-card: 0 3px 12px rgba(36, 61, 43, 0.025);
+  --shadow-tooltip: 0 5px 16px rgba(18, 39, 27, 0.18);
+  --shadow-drawer: 12px 0 30px rgba(17, 43, 31, 0.1);
+  --focus-ring: 0 0 0 3px rgba(91, 137, 101, 0.1);
+  --transition-fast: 120ms ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-focus-outline);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--color-selection-text);
+  background: var(--color-selection-bg);
+}

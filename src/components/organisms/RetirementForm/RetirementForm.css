@@ -1,0 +1,4 @@
+.retirement-form {
+  --form-accent: var(--color-primary-mid);
+  --form-accent-soft: var(--color-accent-soft);
+}

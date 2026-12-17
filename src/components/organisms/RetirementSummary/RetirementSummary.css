@@ -1,0 +1,114 @@
+.retirement-summary .results-intro {
+  margin: 21px 0 3px;
+  color: var(--color-text-result-muted);
+  font-size: var(--font-size-md);
+}
+
+.hero-number {
+  color: var(--color-text-primary);
+  font-size: clamp(32px, 3vw, 39px);
+  font-weight: 650;
+  letter-spacing: -1.8px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.recommendation-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: 18px;
+}
+
+.recommendation-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--radius-md);
+  color: var(--color-primary-low);
+  background: var(--color-primary-pale);
+}
+
+.recommendation-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.recommendation-copy span {
+  color: var(--color-text-result-muted);
+  font-size: var(--font-size-xs);
+}
+
+.recommendation-copy strong {
+  color: var(--color-primary-strong);
+  font-size: var(--font-size-2xl);
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.recommendation-note {
+  max-width: 90px;
+  margin-left: auto;
+  color: var(--color-text-soft);
+  font-size: var(--font-size-xs);
+  text-align: right;
+}
+
+.detail-progress {
+  padding-bottom: 12px;
+}
+
+.progress-label,
+.progress-values {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-result-muted);
+  font-size: var(--font-size-xs);
+}
+
+.progress-label strong {
+  color: var(--color-text-positive);
+  font-size: var(--font-size-sm);
+}
+
+.progress-track {
+  overflow: hidden;
+  height: 7px;
+  margin: 9px 0 7px;
+  border-radius: var(--radius-sm);
+  background: var(--color-progress-track);
+}
+
+.progress-track span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-progress-start), var(--color-progress-end));
+  transition: width 250ms ease;
+}
+
+.progress-values {
+  color: var(--color-text-soft);
+}
+
+@media (max-width: 520px) {
+  .hero-number {
+    font-size: 32px;
+  }
+
+  .recommendation-row {
+    gap: var(--space-3);
+  }
+
+  .recommendation-note {
+    max-width: 68px;
+    font-size: var(--font-size-2xs);
+    line-height: 1.4;
+  }
+}
