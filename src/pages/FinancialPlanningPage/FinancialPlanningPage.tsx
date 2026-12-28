@@ -6,7 +6,7 @@ import { RetirementSummary } from '../../components/organisms/RetirementSummary/
 import { AppLayout } from '../../components/templates/AppLayout/AppLayout'
 import {
   currencySymbols,
-  calculateEmi,
+  calculatePropertyEmi,
   getPropertyResults,
   getRetirementResults,
   initialProperty,
@@ -40,21 +40,15 @@ export function FinancialPlanningPage() {
     setEmiError(null)
   }
   const handleCalculateEmi = () => {
-    const principal =
-      Number(property.purchasePrice) - Number(property.downPayment)
-    const emi = calculateEmi(
-      principal,
-      Number(property.loanRate),
-      Number(property.loanTerm),
-    )
-    if (emi === null) {
+    const monthlyPayment = calculatePropertyEmi(property)
+    if (monthlyPayment === null) {
       setEmiError('Enter a valid purchase price, down payment, loan rate, and term.')
       return
     }
 
     setProperty((current) => ({
       ...current,
-      monthlyPayment: String(Math.ceil(emi * 100) / 100),
+      monthlyPayment,
     }))
     setEmiError(null)
   }

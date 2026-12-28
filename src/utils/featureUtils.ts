@@ -30,14 +30,14 @@ export type PropertyInputs = {
 
 export const initialRetirement: RetirementInputs = {
   currentAge: '32',
-  retirementAge: '60',
-  lifeExpectancy: '90',
-  monthlyExpenses: '80000',
-  currentSavings: '1500000',
-  monthlyContribution: '25000',
-  inflation: '5',
+  retirementAge: '45',
+  lifeExpectancy: '97',
+  monthlyExpenses: '50000',
+  currentSavings: '2500000',
+  monthlyContribution: '90000',
+  inflation: '6',
   growthRate: '10',
-  retirementRate: '7',
+  retirementRate: '6',
 }
 
 export const initialProperty: PropertyInputs = {
@@ -270,6 +270,31 @@ export function calculateEmi(
   return (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months))
 }
 
+export function calculatePropertyEmi(inputs: PropertyInputs): string | null {
+  if (!hasValidNumbers([
+    inputs.purchasePrice,
+    inputs.downPayment,
+    inputs.loanRate,
+    inputs.loanTerm,
+  ])) {
+    return null
+  }
+
+  const purchasePrice = numberValue(inputs.purchasePrice)
+  const downPayment = numberValue(inputs.downPayment)
+  if (purchasePrice <= 0 || downPayment >= purchasePrice) return null
+
+  const principal = purchasePrice - downPayment
+  const emi = calculateEmi(
+    principal,
+    numberValue(inputs.loanRate),
+    numberValue(inputs.loanTerm),
+  )
+  if (emi === null) return null
+
+  return String(Math.ceil(emi * 100) / 100)
+}
+
 export function calculateFixedIncomeValue(
   principal: number,
   annualRatePercent: number,
@@ -292,19 +317,48 @@ export function calculateFixedIncomeValue(
 }
 
 function periodicIrr(cashFlows: number[]) {
-  const npv = (rate: number) =>
-    cashFlows.reduce((sum, cashFlow, index) => sum + cashFlow / Math.pow(1 + rate, index), 0)
+  const scaledNpv = (rate: number) => {
+    const logMonthlyFactor = Math.log1p(rate)
+    let maxLogMagnitude = Number.NEGATIVE_INFINITY
+
+    for (let index = 0; index < cashFlows.length; index += 1) {
+      const cashFlow = cashFlows[index]
+      if (cashFlow === 0) continue
+      if (!Number.isFinite(cashFlow)) return Number.NaN
+      maxLogMagnitude = Math.max(
+        maxLogMagnitude,
+        Math.log(Math.abs(cashFlow)) - index * logMonthlyFactor,
+      )
+    }
+
+    if (maxLogMagnitude === Number.NEGATIVE_INFINITY) return 0
+
+    let sum = 0
+    for (let index = 0; index < cashFlows.length; index += 1) {
+      const cashFlow = cashFlows[index]
+      if (cashFlow === 0) continue
+      const scaledMagnitude = Math.exp(
+        Math.log(Math.abs(cashFlow)) -
+          index * logMonthlyFactor -
+          maxLogMagnitude,
+      )
+      sum += Math.sign(cashFlow) * scaledMagnitude
+    }
+    return sum
+  }
+
   let low = -0.95
   let high = 1
-  let lowValue = npv(low)
-  const highValue = npv(high)
+  let lowValue = scaledNpv(low)
+  const highValue = scaledNpv(high)
   if (!Number.isFinite(lowValue) || !Number.isFinite(highValue) || lowValue * highValue > 0) {
     return null
   }
   for (let i = 0; i < 100; i += 1) {
     const mid = (low + high) / 2
-    const midValue = npv(mid)
-    if (Math.abs(midValue) < 0.01) return mid
+    const midValue = scaledNpv(mid)
+    if (!Number.isFinite(midValue)) return null
+    if (midValue === 0) return mid
     if (lowValue * midValue <= 0) high = mid
     else {
       low = mid
@@ -355,7 +409,7 @@ export function getPropertyResults(inputs: PropertyInputs) {
     monthlyPayment,
     loanMonths,
   )
-  if (loanBalanceAtTerm > 1) return null
+  if (holdingMonths > loanMonths && loanBalanceAtTerm > 1) return null
   const purchaseCost = price * (numberValue(inputs.purchaseCosts) / 100)
   const initialInvestment = downPayment + purchaseCost
   const yearlyRentGrowth = numberValue(inputs.rentGrowth) / 100

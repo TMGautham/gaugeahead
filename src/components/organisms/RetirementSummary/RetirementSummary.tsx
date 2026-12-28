@@ -33,30 +33,15 @@ export function RetirementSummary({
         <span className="results-kicker"><Icon name="spark" size={15} /> RETIREMENT ESTIMATE</span>
         <span className="live-tag"><span /> Live</span>
       </div>
-      <p className="results-intro">Savings target at age {inputs.retirementAge}</p>
+      <p className="results-intro">Savings to target at age {inputs.retirementAge} for the retirement you envision.</p>
       <div className="hero-number">{formatCurrency(results.targetCorpus, currency, true)}</div>
       <div className="recommendation-row">
-        <div className="recommendation-icon"><Icon name="arrow" size={17} /></div>
-        <div className="recommendation-copy">
-          <span>Save each month</span>
-          <strong>{formatCurrency(results.recommendedMonthly, currency)}</strong>
-        </div>
-        <span className="recommendation-note">at {inputs.growthRate}% return</span>
-      </div>
+            <span>You need to save <strong>{formatCurrency(results.recommendedMonthly, currency)}</strong> every month at {inputs.growthRate}% return</span>
+            
+          </div>
       <details className="more-details">
         <summary>More details</summary>
         <div className="detail-list">
-          <div className="detail-progress">
-            <div className="progress-label">
-              <span>Projected at your current saving</span>
-              <strong>{Math.round(results.progress * 100)}%</strong>
-            </div>
-            <div className="progress-track"><span style={{ width: `${results.progress * 100}%` }} /></div>
-            <div className="progress-values">
-              <span>{formatCurrency(results.projectedCorpus, currency, true)}</span>
-              <span>{formatCurrency(results.targetCorpus, currency, true)} target</span>
-            </div>
-          </div>
           <div className="detail-row">
             <span>Return needed at current saving</span>
             <strong>{formatPercent(results.requiredRate)}</strong>

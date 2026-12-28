@@ -258,3 +258,46 @@
     grid-template-columns: 1fr;
   }
 }
+
+.property-results.results-card {
+  --property-summary-text: #f7faf6;
+  --property-summary-muted: rgba(247, 250, 246, 0.76);
+  --property-summary-border: rgba(247, 250, 246, 0.2);
+  color: var(--property-summary-text);
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.property-results .results-kicker,
+.property-results .live-tag,
+.property-results .fixed-income-toggle,
+.property-results .cash-flow-details > summary,
+.property-results .cash-flow-columns h3,
+.property-results .cash-flow-columns dd,
+.property-results .cash-flow-total dt,
+.property-results .cash-flow-total dd {
+  color: var(--property-summary-text);
+}
+
+.property-results .summary-title {
+  color: var(--property-summary-text);
+}
+
+.property-results .fixed-income-prompt,
+.property-results .cash-flow-columns dt,
+.property-results .comparison-assumption,
+.property-results .results-footnote,
+.property-results .field-label {
+  color: var(--property-summary-muted);
+}
+
+.property-results .validation-copy {
+  color: #ffd5c2;
+}
+
+.property-results .fixed-income-comparison,
+.property-results .cash-flow-details,
+.property-results .cash-flow-columns dl > div,
+.property-results .results-footnote {
+  border-color: var(--property-summary-border);
+}

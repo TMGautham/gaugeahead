@@ -52,6 +52,13 @@
   gap: 18px;
 }
 
+.calculator-layout > .retirement-summary {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  z-index: 1;
+}
+
 .page-footer {
   display: flex;
   flex-wrap: wrap;

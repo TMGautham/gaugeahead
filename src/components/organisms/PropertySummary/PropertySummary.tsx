@@ -28,9 +28,9 @@ export function PropertySummary({
 
   if (!results) {
     return (
-      <section className="results-card" aria-live="polite">
+      <section className="results-card property-results" aria-live="polite">
         <h2 className="summary-title">Investment comparison</h2>
-        <p className="validation-copy">Enter valid property and sale details. Use Calculate EMI if you’re not sure of the monthly payment.</p>
+        <p className="validation-copy">Enter valid property and sale details.</p>
       </section>
     )
   }

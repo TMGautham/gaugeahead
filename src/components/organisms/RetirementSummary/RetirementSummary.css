@@ -14,10 +14,8 @@
 }
 
 .recommendation-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin-top: 18px;
+  color: var(--color-text-result-muted);
+  font-size: var(--font-size-sm);
 }
 
 .recommendation-icon {
@@ -102,13 +100,60 @@
     font-size: 32px;
   }
 
-  .recommendation-row {
-    gap: var(--space-3);
-  }
+
 
   .recommendation-note {
     max-width: 68px;
     font-size: var(--font-size-2xs);
     line-height: 1.4;
   }
+}
+
+.retirement-summary.results-card {
+  --retirement-summary-text: #f7faf6;
+  --retirement-summary-muted: rgba(247, 250, 246, 0.76);
+  --retirement-summary-subtle: rgba(247, 250, 246, 0.62);
+  --retirement-summary-border: rgba(247, 250, 246, 0.2);
+  color: var(--retirement-summary-text);
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.retirement-summary .results-kicker,
+.retirement-summary .live-tag,
+.retirement-summary .results-intro,
+.retirement-summary .more-details summary,
+.retirement-summary .progress-label,
+.retirement-summary .detail-row {
+  color: var(--retirement-summary-muted);
+}
+
+.retirement-summary .summary-title,
+.retirement-summary .hero-number,
+.retirement-summary .recommendation-copy strong,
+.retirement-summary .progress-label strong,
+.retirement-summary .detail-row strong {
+  color: var(--retirement-summary-text);
+}
+
+.retirement-summary .recommendation-copy span,
+.retirement-summary .recommendation-note,
+.retirement-summary .detail-note,
+.retirement-summary .progress-values,
+.retirement-summary .results-footnote {
+  color: var(--retirement-summary-subtle);
+}
+
+.retirement-summary .validation-copy {
+  color: #ffd5c2;
+}
+
+.retirement-summary .more-details,
+.retirement-summary .detail-row,
+.retirement-summary .results-footnote {
+  border-color: var(--retirement-summary-border);
+}
+
+.retirement-summary .more-details summary::after {
+  color: var(--retirement-summary-muted);
 }
