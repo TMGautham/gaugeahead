@@ -1,0 +1,3 @@
+echo 'export CAPACITOR_ANDROID_STUDIO_PATH="/opt/android-studio/bin/studio.sh"' >> ~/.bashrc
+source ~/.bashrc
+ 
